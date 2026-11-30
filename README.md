@@ -69,10 +69,9 @@ flowchart TB
     Server <--> Mapper["MyBatis"]
     Mapper <--> DB[(Oracle)]
 ```
-📁 Project Structure
-windy-garden은 Unity 게임과 웹 연결 모듈을 관리합니다. 기존 음원 사이트와 서버 코드는 별도의 windy 저장소에서 관리합니다.
+## 📁 Project Structure
 
-아래는 전환 후 목표 구조입니다.
+```text
 windy-garden/
 ├── unity/
 │   └── WindyGarden/
@@ -108,6 +107,8 @@ windy-garden/
 │   └── web/                             # 웹 빌드 결과물, Git 제외
 ├── .gitignore
 └── README.md
+```
+
 💾 Data Design
 구분	주요 데이터
 정원	정원 ID, 소유 회원 ID, 이름, 맵 ID, 날씨, 낮밤 설정, 수정일
