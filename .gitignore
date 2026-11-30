@@ -22,3 +22,23 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Unity generated files (keep Assets and .meta files in Git)
+/unity/WindyGarden/[Ll]ibrary/
+/unity/WindyGarden/[Tt]emp/
+/unity/WindyGarden/[Oo]bj/
+/unity/WindyGarden/[Ll]ogs/
+/unity/WindyGarden/[Uu]ser[Ss]ettings/
+/unity/WindyGarden/[Bb]uild/
+/unity/WindyGarden/[Bb]uilds/
+/unity/WindyGarden/[Mm]emoryCaptures/
+/unity/WindyGarden/[Rr]ecordings/
+/unity/WindyGarden/.vs/
+*.csproj
+*.unityproj
+*.pidb
+*.pdb
+*.mdb
+
+# Unity web build output
+/builds/web/

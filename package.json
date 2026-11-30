@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
+    "dev:demo": "pnpm --filter @garden/music-garden dev",
+    "build:demo": "pnpm --filter @garden/music-garden build",
+    "lint:demo": "pnpm --filter @garden/music-garden lint",
     "dev:music": "pnpm --filter @garden/music-garden dev",
     "build:music": "pnpm --filter @garden/music-garden build",
     "lint:music": "pnpm --filter @garden/music-garden lint"

@@ -8,7 +8,7 @@ importers:
 
   .: {}
 
-  apps/music-garden/frontend:
+  web/demo:
     dependencies:
       phaser:
         specifier: ^3.90.0
@@ -36,13 +36,13 @@ importers:
         specifier: ^8.3.6
         version: 8.3.8
 
-  packages/pixel-world-engine:
+  web/demo/packages/pixel-world-engine:
     dependencies:
       phaser:
         specifier: ^3.90.0
         version: 3.90.0
 
-  packages/react-pixel-world:
+  web/demo/packages/react-pixel-world:
     dependencies:
       phaser:
         specifier: ^3.90.0
