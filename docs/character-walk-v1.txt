@@ -1,0 +1,16 @@
+Character walk sheet v1
+Built-in image_gen tool; reference: Assets/_Project/Art/Characters/GardenCharacter.png.
+Output: Assets/_Project/Art/Characters/GardenCharacterWalk-v1.png (1254 x 1254 RGBA).
+Status: generated prototype, not a manually polished pixel-grid animation.
+Layout: 4 columns x 4 rows; top-to-bottom rows front-right, front-left, back-right, back-left.
+Four walk poses per row; standing reuses column 2. No separate breathing idle animation yet.
+Unity menu: Tools > Windy Garden > Apply Isometric Walk Character.
+The menu measures per-frame foot pivots, preserves source texture resolution, enables point filtering,
+disables compression/mipmaps and sets an orthographic isometric camera. Save the scene afterwards.
+Runtime sprites are created on entering Play mode. Original image is preserved.
+Validation: combined scripts compiled against installed Unity assemblies; all 16 cells contain visible
+image samples and the background has transparency. Animation and occlusion still need Editor play testing.
+Generated anatomy, accessory placement and pixel grid can require manual cleanup before final shipping.
+
+Final generation prompt:
+Use case: style-transfer. Asset type: Unity isometric cozy pixel-art walking sprite sheet. Reference image is CHARACTER IDENTITY ONLY: keep the golden-blonde long wavy hair, single dandelion-and-green-leaf hair accessory on HER LEFT SIDE consistently, cream puff-sleeve blouse, forest green pinafore dress, brown belt and brown ankle boots. Redesign as a compact cute 3-head-tall readable game character, carefully hand-placed crisp pixel-art clusters, limited warm muted palette about 24 colors. No soft painting, no blurred or anti-aliased outlines, no tiny noisy lace, simplify embroidery into 2-3 pixel motifs. Primary request: create EXACTLY a 4-column by 4-row regularly spaced sprite sheet, transparent background, NO TEXT NO labels NO visible grid NO floor or shadows. Use square overall canvas, each cell exactly one quarter width and height, each cell containing one complete full-body character, identical proportions and scale, feet aligned to same baseline relative to its cell, generous clear margins. Treat each cell as a 96x96 logical pixel canvas enlarged with sharp nearest-neighbor pixels. Elevated orthographic/isometric game view, see tops of head and shoulders. Top row all four poses face screen DOWN-RIGHT (front right three-quarter), second row all four face screen DOWN-LEFT (front left three-quarter), third row all four face screen UP-RIGHT (back right three-quarter), bottom row all four face screen UP-LEFT (back left three-quarter). Back-facing rows must show back of head and back of dress, not face. Each row columns form a real four-pose walking cycle: column1 left-foot-forward contact right arm forward, column2 feet passing with body 1 logical pixel higher, column3 right-foot-forward contact left arm forward, column4 opposite feet passing body 1 logical pixel higher. Make alternating leg and arm positions unmistakable, preserve exact character height and outfit frame to frame, subtle hair and skirt sway. Deliver a clean animation asset sheet, not a concept board. Use existing reference character rather than any character from other games.

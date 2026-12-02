@@ -15,6 +15,9 @@ namespace WindyGarden.Player
         private InputAction moveAction;
         private float verticalSpeed;
 
+        public bool HasMovementInput => isActiveAndEnabled && moveAction != null
+            && moveAction.ReadValue<Vector2>().sqrMagnitude > 0.001f;
+
         private void Awake()
         {
             controller = GetComponent<CharacterController>();

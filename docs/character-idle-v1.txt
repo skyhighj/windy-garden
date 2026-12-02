@@ -1,0 +1,21 @@
+Idle breathing and breeze v1
+Generated with the built-in image_gen tool using GardenCharacterWalk-v1.png as the identity/style reference.
+Project asset: unity/WindyGarden/Assets/_Project/Art/Characters/GardenCharacterIdle-v1.png.
+Four columns x four directions, matching the walk-sheet row order.
+Motion: planted feet, gentle shoulder/chest breathing, hair and skirt-hem breeze, short blink on front views.
+Idle cycle: 3.2 seconds by default; closed-eye frame gets 5% of the cycle (0.16 seconds).
+Movement immediately selects walking frames; stopping selects idle frames in the last facing direction.
+Old scenes without an idle sheet retain their original standing walk frame until reconfigured.
+
+Unity setup:
+1. Stop Play mode and wait for script compilation.
+2. Select Player, then Tools > Windy Garden > Apply Idle Breathing And Breeze.
+3. Save the scene with Ctrl+S; enter Play mode and release movement keys.
+4. CharacterVisual > Isometric Walk Animator > Idle Cycle Duration controls breathing speed.
+This menu also applies the existing orthographic isometric camera defaults.
+Foot pivots are measured from the bottom 15% of each frame so hair sway does not shift the body's anchor.
+Original PNG and walk sheet are preserved. Idle sheet is imported with Point filtering, no compression,
+no mipmaps and no NPOT resizing. Generated shapes may still need manual pixel cleanup after play testing.
+
+Final generation prompt:
+Use case: identity-preserve. Asset type: transparent Unity isometric pixel-art IDLE animation sprite sheet. Input image is the exact character-design, palette, pixel style, proportions and viewing-direction reference; do not redesign her. Make a NEW IDLE sheet for this same blonde girl in a forest-green pinafore, cream puff sleeves, brown boots, tiny dandelion leaf hair ornament. EXACTLY FOUR COLUMNS and FOUR ROWS in an evenly divided square image, no grid lines no text no shadows no background, genuine transparency. Top row front-right/down-right view; row2 front-left/down-left; row3 back-right/up-right; row4 back-left/up-left. Keep both boots firmly planted in IDENTICAL positions in all four frames of each row: no walking, stepping, hopping, knee lifting or whole-body tilting. Hands relaxed beside body. Each row is four distinct sequential keyframes of a gentle looping breathing-and-breeze idle motion. Column1 relaxed exhale neutral hair and skirt, eyes open and soft small smile. Column2 beginning inhale chest and shoulders lift about one logical pixel, long hair ends, loose sleeve cuffs and dress hem drift slightly toward screen right. Column3 full inhale chest and shoulders lift one more logical pixel, hair and skirt swing clearly but delicately farther right about 3 logical pixels; front-facing rows softly close eyes for a blink, head remains same shape. Column4 easing exhale shoulders halfway down, hair and skirt gently returning toward neutral; eyes reopen. The next column1 must form a natural loop. Preserve constant pixel scale, body width, height within two logical pixels, and especially foot anchoring across the complete sheet. All frames contain the entire character with generous cell margins, head not clipped. Keep hair ornament on the same anatomical side as existing directional sprites. Crisp visible consistent pixel clusters, restrained 24-32 color warm palette, dark brown outline, no blur, no painterly shading or detailed realistic fabric. Character is a compact three-heads-tall game sprite, elevated orthographic isometric viewpoint consistent with the reference. Key priority: four clear but restrained variations of breathing and hair/hem wind movement per row, not four duplicate pictures or walk poses. Do not add particles, floating leaves, external wind lines, scenery, labels or extra characters.
