@@ -1,0 +1,36 @@
+Detailed sprite rendering clarity
+
+Scope: Unity display quality, not character/background redesign. The user confirmed that the issue is in the
+Unity game view. The user runs Unity themselves; this change did not launch or automate Unity or Play mode.
+
+Findings:
+- Active desktop quality was PC with render scale 1; Mobile/WebGL profile used 0.8.
+- Current source art contains fine details and is frequently minified to fit the room view.
+- Current textures used Point sampling. Fractional minification may skip thin facial/hair/floor details.
+- Compression, texture-size limits, mipmaps, post-processing AA and dynamic-resolution settings did not show
+  a forced source-resolution reduction for the active desktop scene.
+- Editor Game-view zoom below 1x can introduce another preview scaling step, independently of game rendering.
+
+Changes:
+- Five active art textures (Dandelion standalone/walk/idle/front-idle and CosyMusicRoom-v1) now use Bilinear
+  interpolation for fine illustration minification, retaining uncompressed source size and no mipmaps/NPOT resizing.
+- Desktop PC_RPAsset renders at scale 2 in both dimensions, then URP downsamples to the output resolution.
+  This is supersampling; it does not enlarge the source PNG files or create missing artwork detail.
+- Mobile_RPAsset uses native scale 1 instead of 0.8. This is also the current default WebGL quality profile.
+- Adaptive-performance scaling is disabled for both profiles to keep saved render scale stable.
+- Character/background importer helpers use the same filter policy so reapplying art does not revert it.
+- Camera framing, character size, scene layouts, movement, collision and animation bindings are unchanged.
+
+Tradeoff: desktop 2x renders up to four times as many pixels and uses more GPU fill rate/render-target memory.
+Tools > Windy Garden > Rendering > Use Native Resolution (Lower GPU Cost) returns desktop rendering to 1x.
+Use High Clarity (2x) restores the supersampling setting. These menus do not run Play mode.
+
+User verification:
+Reload externally modified assets if Unity prompts. Compare the Game view at an explicit 1920x1080 resolution
+and Scale 1x; a small fitted/zoomed-out editor preview is not a native-size quality reference. Increase the Game
+view area where possible. The source portrait naturally contains more visible detail than a small on-screen sprite.
+
+Validation: all project C# scripts compiled against installed Unity assemblies. Active texture metadata and
+PC/Mobile render scales were checked offline. Actual visual improvement and frame rate remain to be tested by
+the user. Bilinear minification is a quality preference for this detailed art; it does not enforce a strict
+integer-grid pixel-art presentation and can look softer at high magnification than Point sampling.

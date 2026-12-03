@@ -1,0 +1,19 @@
+Cosy music-room background v1
+Generated with the built-in image_gen tool.
+Reference (mood/architecture/materials only): user-provided Cosy Room.jpg.
+Output: unity/WindyGarden/Assets/_Project/Art/Environment/CosyMusicRoom-v1.png, 1774x887 RGBA.
+Scene: unity/WindyGarden/Assets/_Project/Scenes/CosyMusicRoom.unity.
+The original Garden scene is preserved. This scene uses fixed background art and separate invisible floor/boundaries.
+Decoration, shelves, window seat, loft and stairs are drawn scenery; the open lower floor is walkable.
+FurniturePlacement is disabled only in the new scene. Current Player, movement and animation settings are copied.
+The orthographic projection is calibrated to the generated floor diamond (width fraction .786, height .620,
+center .307 from image bottom), rather than assuming the old room camera matches the drawing.
+Rear scenery bands block movement into drawn objects. This is a coarse prototype collision map, not per-object
+occlusion or an interactive staircase. Keep foreground objects separate if new scenery is introduced later.
+Sprite import: point filter, uncompressed, no mipmaps and no NPOT resizing. Exterior alpha is transparent.
+Unity menu: Tools > Windy Garden > Open Cosy Background Room.
+Validation: all project scripts compiled; scene was generated and saved in Unity; eight controller collision
+sweeps passed; background and animated character were inspected in Play mode. Editor was left out of Play mode.
+
+Final generation prompt:
+Use case: illustration-story. Asset type: fixed isometric pixel-art background for a cozy Unity music-room game. Reference image is mood, materials, architectural-detail and pixel-art-density reference; make a new room arrangement, not a traced copy. Create one beautiful cohesive detailed 2:1 isometric cutaway indoor room diorama, square overall canvas with generous transparent margins, two tall rear walls joined at the back corner, no roof and no front walls. Warm amber honey sunlight, mahogany parquet/plank floor with small precise pixel tile detail, cream plaster and deep dark timber framing, low stone foundation, sage green plants with many climbing ivy vines, hanging wicker lanterns, small candles, warm tiny fairy lights, large tall glowing mullioned window, a small cozy timber loft along the left rear wall and a compact staircase tucked near that wall. Shelves with books, plants and a little vintage record player create a gentle music-room identity. Fixed architectural decoration and a built-in rear window seat with muted green cushions are acceptable; they are background scenery. Keep the CENTER AND THE ENTIRE FRONT HALF of the floor OPEN and CLEAR for walking: no center table, no giant rug, no foreground couch, no people, no character, no pets, no foreground poles. All decorative objects and background furnishings hug the rear walls, do not obscure the open playable floor. Preserve a readable continuous walkable wood floor diamond. Room occupies about 90% of canvas, floor diamond side edges align to a consistent orthographic isometric grid, all diagonal lines follow 2:1 pixel slope, no perspective convergence. Style is authentic crisp game pixel art: intentional clean stepped pixel contours, small controlled pixel clusters, restrained warm earthy palette, no painterly smudges, no anti-aliased vector outlines, no photorealism, no blur. Beautiful warm sophisticated cozy botanical cottage interior, rich detail concentrated around walls and window, calmer open floor. Outside the cutaway room must be GENUINELY TRANSPARENT, not a black fill and not a checkerboard drawing. No text, UI, logo, watermark, framing or labels.

@@ -76,7 +76,7 @@ namespace WindyGarden.EditorTools
             importer.SetTextureSettings(settings);
             importer.alphaIsTransparency = true;
             importer.mipmapEnabled = false;
-            importer.filterMode = FilterMode.Point;
+            SpriteRenderingQuality.ConfigureDetailedTexture(importer);
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.maxTextureSize = 2048;
             importer.SaveAndReimport();

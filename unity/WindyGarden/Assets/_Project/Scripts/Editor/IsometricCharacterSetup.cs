@@ -7,9 +7,13 @@ namespace WindyGarden.EditorTools
 {
     public static class IsometricCharacterSetup
     {
-        private const string SheetPath = "Assets/_Project/Art/Characters/GardenCharacterWalk-v2.png";
-        private const string IdleSheetPath = "Assets/_Project/Art/Characters/GardenCharacterIdle-v1.png";
-        private const string FrontSheetPath = "Assets/_Project/Art/Characters/GardenCharacterFrontIdle-v1.png";
+        private const string SheetPath = "Assets/_Project/Art/Characters/DandelionWalk-v1.png";
+        private const string IdleSheetPath = "Assets/_Project/Art/Characters/DandelionIdle-v1.png";
+        private const string FrontSheetPath = "Assets/_Project/Art/Characters/DandelionFrontIdle-v1.png";
+        private const string PreviewPath = "Assets/_Project/Art/Characters/DandelionCharacter-v1.png";
+
+        [MenuItem("Tools/Windy Garden/Apply Dandelion Character")]
+        private static void ApplyDandelion() => Apply();
 
         [MenuItem("Tools/Windy Garden/Apply Directional Walk And Front Idle")]
         private static void ApplyFrontIdle() => Apply();
@@ -105,7 +109,7 @@ namespace WindyGarden.EditorTools
             importer.textureType = TextureImporterType.Default;
             importer.alphaIsTransparency = true;
             importer.mipmapEnabled = false;
-            importer.filterMode = FilterMode.Point;
+            SpriteRenderingQuality.ConfigureDetailedTexture(importer);
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
@@ -146,27 +150,37 @@ namespace WindyGarden.EditorTools
             animator.ConfigureFrontIdle(frontSheet, frontPivots, frontMaxHeight / 2f);
             animator.enabled = true;
 
+            MeasureSheet(PreviewPath, true, out Vector2[] previewPivots, out float previewHeight, 1, 1);
+            AssetDatabase.ImportAsset(PreviewPath);
+            TextureImporter previewImporter = AssetImporter.GetAtPath(PreviewPath) as TextureImporter;
+            if (previewImporter != null)
+            {
+                previewImporter.textureType = TextureImporterType.Sprite;
+                previewImporter.spriteImportMode = SpriteImportMode.Single;
+                previewImporter.spritePixelsPerUnit = previewHeight / 2f;
+                previewImporter.alphaIsTransparency = true;
+                previewImporter.mipmapEnabled = false;
+                SpriteRenderingQuality.ConfigureDetailedTexture(previewImporter);
+                previewImporter.npotScale = TextureImporterNPOTScale.None;
+                previewImporter.textureCompression = TextureImporterCompression.Uncompressed;
+                previewImporter.maxTextureSize = 2048;
+                TextureImporterSettings previewSettings = new TextureImporterSettings();
+                previewImporter.ReadTextureSettings(previewSettings);
+                previewSettings.spriteAlignment = (int)SpriteAlignment.Custom;
+                previewSettings.spritePivot = previewPivots[0];
+                previewImporter.SetTextureSettings(previewSettings);
+                previewImporter.SaveAndReimport();
+                Undo.RecordObject(renderer, "Assign dandelion character preview");
+                renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PreviewPath);
+            }
+
             MeshRenderer capsule = player.GetComponent<MeshRenderer>();
             if (capsule != null)
             {
                 Undo.RecordObject(capsule, "Hide capsule");
                 capsule.enabled = false;
             }
-            Undo.RecordObject(camera, "Use orthographic view");
-            camera.orthographic = true;
-            camera.orthographicSize = 6f;
-            camera.allowMSAA = false;
-            Undo.RecordObject(camera.transform, "Set isometric view");
-            Vector3 offset = new Vector3(10f, 10f, -10f);
-            camera.transform.SetPositionAndRotation(player.transform.position + offset, Quaternion.LookRotation(-offset));
-            WindyGarden.View.CameraFollow follow = camera.GetComponent<WindyGarden.View.CameraFollow>();
-            if (follow != null)
-            {
-                Undo.RecordObject(follow, "Set isometric follow offset");
-                SerializedObject serializedFollow = new SerializedObject(follow);
-                serializedFollow.FindProperty("offset").vector3Value = offset;
-                serializedFollow.ApplyModifiedProperties();
-            }
+            // Character updates must preserve the calibrated background projection and room framing.
             visual.rotation = camera.transform.rotation;
             Undo.CollapseUndoOperations(group);
             Selection.activeGameObject = visual.gameObject;
