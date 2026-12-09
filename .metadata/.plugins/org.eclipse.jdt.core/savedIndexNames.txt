@@ -1,0 +1,1 @@
+INDEX VERSION 1.134+C:\project\windy-garden\.metadata\.plugins\org.eclipse.jdt.core
